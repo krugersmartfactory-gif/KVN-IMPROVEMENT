@@ -1,28 +1,53 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>QR App</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, viewport-fit=cover">
+
+    <title>KVN IMPROVEMENT</title>
+
     <style>
-        body { margin: 0; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #f1f7f5;
+        }
+
         iframe {
+            display: block;
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             border: none;
+            margin: 0;
+            padding: 0;
         }
     </style>
 </head>
+
 <body>
 
-    <iframe id="appFrame"></iframe>
+    <iframe
+        id="appFrame"
+        title="KVN IMPROVEMENT"
+        loading="eager">
+    </iframe>
 
     <script>
-        const path = window.location.pathname.split("/");
+        const APP_URL =
+        "https://script.google.com/a/macros/krugersf.com/s/AKfycbxJ-EXnT0_nLz2rP7jVj2JivzYJ2uapBvPQBOehos1Q5_U6CsWZcjMTAwaAFOKXtkPiIg/exec";
 
-        const url = "https://script.google.com/a/macros/krugersf.com/s/AKfycbxJ-EXnT0_nLz2rP7jVj2JivzYJ2uapBvPQB0ehos1Q5_U6CsWZCjMTAwaAFOKXtkPiIg/exec";
-
-        document.getElementById("appFrame").src = url;
+        document.getElementById("appFrame").src = APP_URL;
     </script>
 
 </body>
