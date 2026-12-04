@@ -5,6 +5,25 @@
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Một số QR / in-app browser ép viewport desktop (thường khoảng 980px).
+    // Nếu kích thước màn hình thực là điện thoại, ép viewport về chiều rộng màn hình.
+    (function () {
+      try {
+        var screenWidth = Math.min(window.screen.width || 0, window.screen.height || 0);
+        var viewport = document.querySelector('meta[name="viewport"]');
+        if (screenWidth > 0 && screenWidth <= 600 && viewport) {
+          viewport.setAttribute(
+            'content',
+            'width=' + screenWidth + ', initial-scale=1, maximum-scale=1, viewport-fit=cover'
+          );
+          document.documentElement.classList.add('kvn-mobile-layout');
+        }
+      } catch (e) {
+        // Giữ giao diện responsive CSS mặc định nếu WebView chặn thuộc tính screen.
+      }
+    })();
+  </script>
   <title>KVN Improvement</title>
 
   <style>
@@ -425,6 +444,48 @@
         margin: 0 !important;
       }
       .header, .form-card { width: 100% !important; }
+    }
+
+    html.kvn-mobile-layout body {
+      padding: 8px !important;
+      font-size: 16px !important;
+    }
+    html.kvn-mobile-layout .container {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+    html.kvn-mobile-layout .header,
+    html.kvn-mobile-layout .form-card {
+      width: 100% !important;
+    }
+    html.kvn-mobile-layout .form-card {
+      padding: 18px 13px !important;
+    }
+    html.kvn-mobile-layout .employee-info {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 9px !important;
+    }
+    html.kvn-mobile-layout .employee-department {
+      grid-column: auto !important;
+    }
+    html.kvn-mobile-layout input,
+    html.kvn-mobile-layout select,
+    html.kvn-mobile-layout textarea {
+      min-height: 48px;
+      font-size: 16px !important;
+    }
+    html.kvn-mobile-layout textarea {
+      min-height: 110px;
+    }
+    html.kvn-mobile-layout .actions {
+      flex-direction: column;
+      gap: 9px;
+    }
+    html.kvn-mobile-layout .btn-submit,
+    html.kvn-mobile-layout .btn-reset {
+      width: 100%;
+      min-height: 51px;
     }
 
 .employee-picker {
