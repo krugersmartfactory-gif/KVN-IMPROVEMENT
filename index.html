@@ -397,6 +397,22 @@
       .proposal-code { font-size: 23px; }
     }
     
+
+    /*
+      Responsive override for QR / in-app browsers that report a wide CSS viewport.
+      It prevents the 760px desktop max-width from leaving large side margins.
+    */
+    @media screen and (max-width: 1000px) {
+      body { padding: 8px !important; }
+      .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .header, .form-card { width: 100%; }
+    }
+
 .employee-picker {
   position: relative;
   width: 100%;
