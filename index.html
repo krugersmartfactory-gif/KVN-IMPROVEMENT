@@ -1,49 +1,1152 @@
+
 <!DOCTYPE html>
-<html>
 <html lang="vi">
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
-  <title>KVN Improvement</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KVN Improvement</title>
 
   <style>
-    body { margin: 0; }
-    iframe {
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+    :root {
+      --green: #176b45;
+      --green-dark: #105337;
+      --border: #dce5df;
+      --text: #24332b;
+      --muted: #66756c;
+      --red: #c62828;
+      --blue: #0755b8;
+      --surface: #f3f6f4;
     }
 
-    #appFrame {
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    [hidden] { display: none !important; }
+
+    input, select, textarea, button { font: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header {
+      padding: 25px 16px;
+      text-align: center;
+      color: #fff;
+      background: var(--green);
+      border-radius: 15px 15px 0 0;
+    }
+
+    .header h1 {
+      margin: 0 0 7px;
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: .2px;
+    }
+
+    .header p { margin: 0; font-size: 14px; }
+
+    .form-card {
+      padding: 25px;
+      background: #fff;
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.055);
+    }
+
+    .section-title {
+      margin: 23px 0 15px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .field { min-width: 0; margin-bottom: 17px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .required { color: var(--red); }
+
+    input, select, textarea {
       display: block;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      border: none;
+      min-width: 0;
+      min-height: 46px;
+      padding: 11px 12px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #cbd7ce;
+      border-radius: 9px;
+      outline: none;
+      font-size: 16px;
     }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23,107,69,.11);
+    }
+
+    input[readonly] {
+      color: #24332b;
+      background: #f0f5f1;
+      border-color: #d5e2d8;
+      font-weight: 600;
+    }
+
+    textarea { min-height: 112px; resize: vertical; }
+
+    .help {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* EMPLOYEE INFORMATION */
+    .employee-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 5px 0 22px;
+    }
+
+    .employee-info-item {
+      min-width: 0;
+      padding: 12px;
+      background: #f7faf8;
+      border: 1px solid #dce8df;
+      border-radius: 10px;
+    }
+
+    .employee-info-item label {
+      margin-bottom: 7px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .employee-info-item input {
+      min-height: 44px;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    .employee-department { grid-column: 1 / -1; }
+
+    .employee-status {
+      display: none;
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .employee-status.success {
+      display: block;
+      color: var(--green);
+      background: #e8f5ec;
+    }
+
+    .employee-status.error {
+      display: block;
+      color: var(--red);
+      background: #fdecec;
+    }
+
+    .upload-box {
+      padding: 15px;
+      background: #fafcfb;
+      border: 1px dashed #aabbb0;
+      border-radius: 10px;
+    }
+
+    .upload-box input {
+      min-height: 40px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .image-list {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    button {
+      min-height: 49px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .btn-submit {
+      flex: 1;
+      color: #fff;
+      background: var(--green);
+    }
+
+    .btn-submit:hover { background: var(--green-dark); }
+
+    .btn-reset {
+      color: #35443a;
+      background: #edf1ee;
+    }
+
+    .loading {
+      display: none;
+      margin-top: 16px;
+      color: var(--green);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--red);
+      background: #fdecec;
+    }
+
+    .footer {
+      padding: 18px 8px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* SUCCESS SCREEN */
+    .success-screen {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      text-align: center;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.055);
+    }
+
+    .success-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 110px;
+      margin: 7px auto 20px;
+      border-radius: 50%;
+      background: #e0f3e7;
+    }
+
+    .success-icon span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      color: #fff;
+      background: #16834a;
+      border-radius: 50%;
+      font-size: 47px;
+      font-weight: 700;
+    }
+
+    .success-screen h2 {
+      margin: 10px 0;
+      color: #16834a;
+      font-size: 24px;
+    }
+
+    .success-thanks {
+      margin: 8px 0 22px;
+      color: #4d5961;
+      line-height: 1.6;
+    }
+
+    .success-details {
+      margin: 20px 0;
+      padding: 20px 13px;
+      background: #f1f5f8;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-label {
+      margin-top: 12px;
+      color: #59636e;
+    }
+
+    .detail-label:first-child { margin-top: 0; }
+
+    .proposal-code {
+      margin: 4px 0 14px;
+      color: var(--blue);
+      font-size: 25px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .success-primary, .success-secondary {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 10px;
+    }
+
+    .success-primary {
+      color: var(--blue);
+      background: #fff;
+      border: 1px solid #b8d3f5;
+    }
+
+    .success-secondary {
+      color: #38414a;
+      background: #e6e9ed;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 8px; font-size: 15px; }
+
+      .header {
+        padding: 21px 13px;
+        border-radius: 13px 13px 0 0;
+      }
+
+      .header h1 { font-size: 22px; }
+
+      .form-card {
+        padding: 18px 13px;
+        border-radius: 0 0 13px 13px;
+      }
+
+      .section-title { font-size: 16px; margin-top: 20px; }
+
+      .employee-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+      }
+
+      .employee-department { grid-column: auto; }
+      .employee-info-item { padding: 11px; }
+
+      .employee-info-item input {
+        min-height: 47px;
+        font-size: 16px;
+      }
+
+      .field { margin-bottom: 15px; }
+
+      input, select, textarea {
+        min-height: 48px;
+        padding: 12px;
+      }
+
+      textarea { min-height: 110px; }
+      .actions { flex-direction: column; gap: 9px; }
+      .btn-submit, .btn-reset { width: 100%; min-height: 51px; }
+
+      .success-screen {
+        padding: 24px 15px;
+        border-radius: 13px;
+      }
+
+      .success-icon { width: 100px; height: 100px; }
+      .success-icon span { width: 64px; height: 64px; font-size: 43px; }
+      .success-screen h2 { font-size: 22px; }
+      .proposal-code { font-size: 23px; }
+    }
+    
+.employee-picker {
+  position: relative;
+  width: 100%;
+}
+
+.employee-dropdown {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d6e2da;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.employee-option {
+  padding: 11px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.employee-option:last-child {
+  border-bottom: 0;
+}
+
+.employee-option:hover,
+.employee-option.active {
+  background: #e8f5ec;
+}
+
+.employee-option strong {
+  display: block;
+  color: #176b45;
+}
+
+.employee-option small {
+  display: block;
+  margin-top: 2px;
+  color: #66756c;
+}
+
+.employee-empty {
+  padding: 14px;
+  color: #66756c;
+}
+
+.hidden {
+  display: none !important;
+}
+
   </style>
 </head>
+
 <body>
+  <div class="container">
 
-<iframe id="appFrame"></iframe>
+    <div id="formView">
+      <header class="header">
+        <h1>KVN IMPROVEMENT</h1>
+        <p>PHIẾU ĐỀ XUẤT CẢI TIẾN</p>
+      </header>
+      <main class="form-card">
+        <form id="proposalForm">
 
-<script>
-  const path = window.location.pathname.split("/");
-  <iframe id="appFrame" title="KVN Improvement"></iframe>
+          <div class="section-title">1. Thông tin nhân viên</div>
 
-  const url = "https://script.google.com/a/macros/krugersf.com/s/AKfycbxJ-EXnT0_nLz2rP7jVj2JivzYJ2uapBvPQBOehos1Q5_U6CsWZcjMTAwaAFOKXtkPiIg/exec";
+          <div class="field">
+            <label for="employeeId">Mã nhân viên <span class="required">*</span></label>
+            <div class="employee-picker">
+              <input id="employeeId" type="text"
+                placeholder="Bấm để chọn hoặc nhập mã / tên nhân viên..."
+                autocomplete="off" autocapitalize="characters" required
+                aria-controls="employeeDropdown" aria-expanded="false">
+              <div id="employeeDropdown" class="employee-dropdown" hidden></div>
+            </div>
+            <div class="help">Nhập mã hoặc tên để tìm; bấm vào nhân viên trong danh sách để chọn.</div>
+            <div id="employeeStatus" class="employee-status" role="status"></div>
+          </div>
+
+          <div class="employee-info">
+            <div class="employee-info-item">
+              <label for="employeeName">Họ và tên</label>
+              <input id="employeeName" type="text" placeholder="Tự động hiển thị" readonly>
+            </div>
+
+            <div class="employee-info-item">
+              <label for="employeeEmail">Email nhân viên</label>
+              <input id="employeeEmail" type="text" placeholder="Tự động hiển thị" readonly>
+            </div>
+
+            <div class="employee-info-item employee-department">
+              <label for="department">Bộ phận / Phòng ban</label>
+              <input id="department" type="text" placeholder="Tự động hiển thị" readonly>
+            </div>
+          </div>
+
+          <div class="section-title">2. Nội dung đề xuất</div>
+
+          <div class="field">
+            <label for="category">Loại đề xuất <span class="required">*</span></label>
+            <select id="category" required>
+              <option value="">Đang tải danh mục...</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="title">Tên đề xuất <span class="required">*</span></label>
+            <input id="title" type="text" maxlength="250"
+              placeholder="Nhập tên đề xuất hoặc đề tài cải tiến" required>
+          </div>
+
+          <div class="field">
+            <label for="problem">Hiện trạng / Vấn đề <span class="required">*</span></label>
+            <textarea id="problem" maxlength="5000"
+              placeholder="Mô tả tình trạng hiện tại hoặc vấn đề cần cải tiến..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="solution">Giải pháp đề xuất <span class="required">*</span></label>
+            <textarea id="solution" maxlength="5000"
+              placeholder="Mô tả giải pháp bạn đề xuất..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="benefit">Lợi ích dự kiến</label>
+            <textarea id="benefit" maxlength="3000"
+              placeholder="Ví dụ: tiết kiệm thời gian, giảm chi phí, nâng cao an toàn..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="priority">Mức độ ưu tiên <span class="required">*</span></label>
+            <select id="priority" required>
+              <option value="">-- Chọn mức độ --</option>
+              <option value="Thấp">Thấp</option>
+              <option value="Bình thường">Bình thường</option>
+              <option value="Cao">Cao</option>
+            </select>
+          </div>
+
+          <div class="field upload-box">
+            <label for="images">Hình ảnh minh họa</label>
+            <input id="images" type="file"
+              accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+            <div class="help">Tối đa 5 hình ảnh, mỗi hình không quá 4 MB.</div>
+            <div id="imageList" class="image-list">Chưa chọn hình ảnh.</div>
+          </div>
+
+          <div class="actions">
+            <button id="submitButton" type="submit" class="btn-submit">Gửi đề xuất</button>
+            <button id="resetButton" type="reset" class="btn-reset">Nhập lại</button>
+          </div>
+
+          <div id="loading" class="loading">Đang xử lý, vui lòng chờ...</div>
+          <div id="message" class="message" role="alert"></div>
+        </form>
+      </main>
+    </div>
+
+    <section id="successScreen" class="success-screen" hidden>
+      <div class="success-icon"><span>✓</span></div>
+      <h2>Gửi đề xuất thành công!</h2>
+      <p class="success-thanks">Cảm ơn bạn đã đóng góp ý tưởng cải tiến cho KVN.</p>
+
+      <div class="success-details">
+        <div class="detail-label">Mã đề xuất:</div>
+        <div id="successProposalId" class="proposal-code"></div>
+
+        <div class="detail-label">Thời gian gửi:</div>
+        <div id="successTime"></div>
+
+        <div class="detail-label">Người gửi:</div>
+        <div id="successEmployee"></div>
+      </div>
+
+      <button id="newProposalButton" type="button" class="success-primary">
+        🏠 Gửi đề xuất mới
+      </button>
+      <button id="homeButton" type="button" class="success-secondary">
+        Quay về trang chủ
+      </button>
+    </section>
+
+    <footer id="footer" class="footer">KVN Improvement System</footer>
+  </div>
+
   <script>
-    const url =
-      "https://script.google.com/a/macros/krugersf.com/s/AKfycbxJ-EXnT0_nLz2rP7jVj2JivzYJ2uapBvPQBOehos1Q5_U6CsWZcjMTAwaAFOKXtkPiIg/exec";
+    const $ = id => document.getElementById(id);
 
-  document.getElementById("appFrame").src = url;
-</script>
-    document.getElementById("appFrame").src = url;
+    const KVN_API_URL = 'https://script.google.com/a/macros/krugersf.com/s/AKfycbxJ-EXnT0_nLz2rP7jVj2JivzYJ2uapBvPQBOehos1Q5_U6CsWZcjMTAwaAFOKXtkPiIg/exec';
+
+    // GET JSONP: gọi Apps Script từ GitHub Pages mà không cần CORS.
+    function apiGet(action, params = {}) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'kvnJsonp_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+        const script = document.createElement('script');
+        const query = new URLSearchParams({ api: action, callback: callbackName, ...params });
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Máy chủ phản hồi quá thời gian. Hãy kiểm tra đăng nhập Google công ty rồi thử lại.'));
+        }, 25000);
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+          script.remove();
+        }
+        window[callbackName] = response => {
+          cleanup();
+          if (!response || response.success !== true) {
+            reject(new Error(response && response.error ? response.error : 'Không đọc được dữ liệu máy chủ.'));
+          } else resolve(response.data);
+        };
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('Không kết nối được Google Apps Script. Hãy đăng nhập tài khoản Google công ty rồi tải lại trang.'));
+        };
+        script.src = KVN_API_URL + '?' + query.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    // POST bằng form + iframe ẩn để không phát sinh CORS preflight.
+    let employeeSubmitFrame = null;
+    function submitEmployeePayload(payload) {
+      return new Promise((resolve, reject) => {
+        const requestId = 'kvn_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+        if (!employeeSubmitFrame) {
+          employeeSubmitFrame = document.createElement('iframe');
+          employeeSubmitFrame.name = 'kvnEmployeeSubmitFrame';
+          employeeSubmitFrame.title = 'KVN submit response';
+          employeeSubmitFrame.style.display = 'none';
+          document.body.appendChild(employeeSubmitFrame);
+        }
+
+        const formPost = document.createElement('form');
+        formPost.method = 'POST';
+        formPost.action = KVN_API_URL;
+        formPost.target = employeeSubmitFrame.name;
+        formPost.acceptCharset = 'UTF-8';
+        formPost.style.display = 'none';
+
+        const payloadField = document.createElement('input');
+        payloadField.type = 'hidden';
+        payloadField.name = 'payload';
+        payloadField.value = JSON.stringify(payload);
+
+        const requestField = document.createElement('input');
+        requestField.type = 'hidden';
+        requestField.name = 'requestId';
+        requestField.value = requestId;
+
+        formPost.append(payloadField, requestField);
+        document.body.appendChild(formPost);
+
+        const timeout = setTimeout(() => {
+          window.removeEventListener('message', onMessage);
+          formPost.remove();
+          reject(new Error('Chưa nhận được phản hồi từ máy chủ. Hãy kiểm tra trạng thái trước khi gửi lại để tránh tạo phiếu trùng.'));
+        }, 90000);
+
+        function onMessage(event) {
+          if (event.source !== employeeSubmitFrame.contentWindow) return;
+          const message = event.data;
+          if (!message || message.type !== 'KVN_IMPROVEMENT_RESULT' || message.requestId !== requestId) return;
+          clearTimeout(timeout);
+          window.removeEventListener('message', onMessage);
+          formPost.remove();
+          if (message.success && message.data) resolve(message.data);
+          else reject(new Error(message.error || 'Gửi đề xuất thất bại.'));
+        }
+
+        window.addEventListener('message', onMessage);
+        formPost.submit();
+      });
+    }
+
+    const form = $('proposalForm');
+    const formView = $('formView');
+    const successScreen = $('successScreen');
+    const footer = $('footer');
+
+    const employeeIdInput = $('employeeId');
+    const employeeNameInput = $('employeeName');
+    const employeeEmailInput = $('employeeEmail');
+    const departmentInput = $('department');
+
+    const categorySelect = $('category');
+    const prioritySelect = $('priority');
+    const imagesInput = $('images');
+
+    const employeeStatus = $('employeeStatus');
+    const imageList = $('imageList');
+    const messageBox = $('message');
+    const loadingBox = $('loading');
+    const submitButton = $('submitButton');
+
+    let employeeValid = false;
+    let currentEmployeeId = '';
+    let lookupTimer = null;
+    let lookupSequence = 0;
+    let isSubmitting = false;
+    let employeeList = [];
+    let activeEmployeeIndex = -1;
+    const EMPLOYEE_CACHE_KEY = 'KVN_IMPROVEMENT_EMPLOYEES_V2';
+    const EMPLOYEE_CACHE_TTL = 10 * 60 * 1000; // 10 phút trên trình duyệt
+
+    // 1) Hiển thị cache trình duyệt ngay lập tức nếu có.
+    loadEmployeeBrowserCache();
+
+    // Tải danh mục và danh sách nhân viên qua API Apps Script.
+    apiGet('getInitialData')
+      .then(data => {
+        const categories = data && Array.isArray(data.categories) ? data.categories : [];
+        categorySelect.innerHTML = '';
+        addOption(categorySelect, '', '-- Chọn loại đề xuất --');
+        categories.forEach(category => addOption(categorySelect, category, category));
+      })
+      .catch(error => {
+        categorySelect.innerHTML = '';
+        addOption(categorySelect, '', 'Không tải được danh mục');
+        showError('Không tải được danh mục: ' + errorMessage(error));
+      });
+
+    apiGet('getEmployeeList')
+      .then(list => {
+        if (Array.isArray(list)) {
+          setEmployeeList(list, true);
+          setEmployeeStatus(
+            list.length
+              ? 'Đã tải ' + list.length + ' nhân viên. Nhập mã hoặc tên để tìm.'
+              : 'Danh sách nhân viên đang trống. Kiểm tra sheet MANV.',
+            list.length ? 'success' : 'error'
+          );
+        } else {
+          setEmployeeStatus('Dữ liệu danh sách nhân viên không đúng định dạng.', 'error');
+        }
+      })
+      .catch(error => {
+        if (!employeeList.length) {
+          setEmployeeStatus('Không tải được danh sách nhân viên: ' + errorMessage(error), 'error');
+        }
+      });
+
+    function loadEmployeeBrowserCache() {
+      try {
+        const raw = sessionStorage.getItem(EMPLOYEE_CACHE_KEY);
+        if (!raw) return;
+        const cached = JSON.parse(raw);
+        if (!cached || !Array.isArray(cached.items)) return;
+        if (Date.now() - Number(cached.savedAt || 0) > EMPLOYEE_CACHE_TTL) return;
+        setEmployeeList(cached.items, false);
+      } catch (e) {
+        // Nếu trình duyệt chặn storage, ứng dụng vẫn tải dữ liệu từ máy chủ.
+      }
+    }
+
+    function setEmployeeList(list, saveCache) {
+      employeeList = Array.isArray(list) ? list.filter(item => item && item.id) : [];
+      if (saveCache) {
+        try {
+          sessionStorage.setItem(EMPLOYEE_CACHE_KEY, JSON.stringify({
+            savedAt: Date.now(),
+            items: employeeList
+          }));
+        } catch (e) {
+          // Storage đầy/không khả dụng thì vẫn dùng danh sách trong bộ nhớ.
+        }
+      }
+      if (!$('employeeDropdown').hidden) {
+        renderEmployeeDropdown(employeeIdInput.value);
+      }
+    }
+
+    function addOption(select, value, text) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = text;
+      select.appendChild(option);
+    }
+
+    // Tìm kiếm/xổ danh sách nhân viên theo mã hoặc họ tên.
+    employeeIdInput.addEventListener('focus', () => {
+      renderEmployeeDropdown(employeeIdInput.value);
+    });
+
+    employeeIdInput.addEventListener('input', () => {
+      clearTimeout(lookupTimer);
+      lookupSequence++;
+      clearEmployeeInfo();
+      setEmployeeStatus('', '');
+      clearError();
+      renderEmployeeDropdown(employeeIdInput.value);
+    });
+
+    employeeIdInput.addEventListener('change', () => {
+      const typed = employeeIdInput.value.trim();
+      const exact = findEmployee(typed);
+      if (exact) {
+        chooseEmployee(exact);
+      } else if (typed) {
+        clearEmployeeInfo();
+        setEmployeeStatus('Không tìm thấy mã chính xác trong danh sách. Hãy chọn một nhân viên từ danh sách.', 'error');
+      }
+    });
+
+    document.addEventListener('click', event => {
+      const picker = document.querySelector('.employee-picker');
+      if (picker && !picker.contains(event.target)) hideEmployeeDropdown();
+    });
+
+    function findEmployee(query) {
+      const q = String(query || '').trim().toLowerCase();
+      if (!q) return null;
+      return employeeList.find(employee =>
+        String(employee.id || '').toLowerCase() === q
+      ) || null;
+    }
+
+    function renderEmployeeDropdown(query) {
+      const dropdown = $('employeeDropdown');
+      const q = String(query || '').trim().toLowerCase();
+      const matches = employeeList.filter(employee => {
+        const searchable = [
+          employee.id, employee.name, employee.email, employee.department
+        ].join(' ').toLowerCase();
+        return !q || searchable.includes(q);
+      }).slice(0, 100);
+
+      dropdown.innerHTML = '';
+      activeEmployeeIndex = -1;
+
+      if (!employeeList.length) {
+        const empty = document.createElement('div');
+        empty.className = 'employee-empty';
+        empty.textContent = 'Đang tải danh sách nhân viên...';
+        dropdown.appendChild(empty);
+      } else if (!matches.length) {
+        const empty = document.createElement('div');
+        empty.className = 'employee-empty';
+        empty.textContent = 'Không tìm thấy nhân viên phù hợp.';
+        dropdown.appendChild(empty);
+      } else {
+        matches.forEach(employee => {
+          const option = document.createElement('div');
+          option.className = 'employee-option';
+          option.setAttribute('role', 'option');
+          option.tabIndex = 0;
+
+          const title = document.createElement('strong');
+          title.textContent = employee.id + ' — ' + (employee.name || 'Chưa có họ tên');
+          option.appendChild(title);
+
+          const meta = document.createElement('small');
+          meta.textContent = [employee.department, employee.email].filter(Boolean).join(' · ');
+          if (meta.textContent) option.appendChild(meta);
+
+          option.addEventListener('mousedown', event => event.preventDefault());
+          option.addEventListener('click', () => chooseEmployee(employee));
+          option.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              chooseEmployee(employee);
+            }
+          });
+          dropdown.appendChild(option);
+        });
+      }
+
+      dropdown.hidden = false;
+      employeeIdInput.setAttribute('aria-expanded', 'true');
+    }
+
+    function hideEmployeeDropdown() {
+      const dropdown = $('employeeDropdown');
+      dropdown.hidden = true;
+      employeeIdInput.setAttribute('aria-expanded', 'false');
+    }
+
+    function chooseEmployee(employee) {
+      if (!employee) return;
+      employeeIdInput.value = employee.id || '';
+      hideEmployeeDropdown();
+      clearTimeout(lookupTimer);
+      clearError();
+
+      // Điền ngay từ cache trình duyệt; không gọi máy chủ mỗi lần chọn.
+      employeeNameInput.value = employee.name || '';
+      employeeEmailInput.value = employee.email || '';
+      departmentInput.value = employee.department || '';
+      currentEmployeeId = String(employee.id || '');
+      employeeValid = Boolean(currentEmployeeId);
+      setEmployeeStatus('Đã chọn nhân viên. Hệ thống sẽ xác thực lại khi gửi.', 'success');
+    }
+
+    function lookupEmployee(id) {
+      const request = ++lookupSequence;
+      employeeValid = false;
+      setEmployeeStatus('Đang tra cứu thông tin...', '');
+
+      apiGet('lookupEmployee', { employeeId: id })
+        .then(result => {
+          if (request !== lookupSequence) return;
+          if (!result || !result.found || !result.employee) {
+            clearEmployeeInfo();
+            setEmployeeStatus(
+              result && result.message ? result.message : 'Không tìm thấy mã nhân viên.',
+              'error'
+            );
+            return;
+          }
+
+          const employee = result.employee;
+          employeeNameInput.value = employee.name || '';
+          employeeEmailInput.value = employee.email || '';
+          departmentInput.value = employee.department || '';
+          currentEmployeeId = employee.id;
+          employeeValid = true;
+          setEmployeeStatus('Đã xác nhận thông tin nhân viên.', 'success');
+        })
+        .catch(error => {
+          if (request !== lookupSequence) return;
+          clearEmployeeInfo();
+          setEmployeeStatus('Lỗi tra cứu: ' + errorMessage(error), 'error');
+        });
+    }
+
+    function clearEmployeeInfo() {
+      employeeValid = false;
+      currentEmployeeId = '';
+      employeeNameInput.value = '';
+      employeeEmailInput.value = '';
+      departmentInput.value = '';
+    }
+
+    function setEmployeeStatus(text, type) {
+      employeeStatus.textContent = text;
+      employeeStatus.className = 'employee-status';
+      if (type) employeeStatus.classList.add(type);
+    }
+
+    // Validate hình ảnh.
+    imagesInput.addEventListener('change', () => {
+      const files = Array.from(imagesInput.files || []);
+      imageList.innerHTML = '';
+
+      if (!files.length) {
+        imageList.textContent = 'Chưa chọn hình ảnh.';
+        return;
+      }
+
+      if (files.length > 5) {
+        imagesInput.value = '';
+        imageList.textContent = 'Bạn chỉ được chọn tối đa 5 hình ảnh.';
+        return;
+      }
+
+      const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
+      for (const file of files) {
+        if (!allowed.includes(file.type)) {
+          imagesInput.value = '';
+          imageList.textContent = 'Có hình ảnh không đúng định dạng.';
+          return;
+        }
+
+        if (file.size > 4 * 1024 * 1024) {
+          imagesInput.value = '';
+          imageList.textContent = 'Mỗi hình ảnh không được vượt quá 4 MB.';
+          return;
+        }
+      }
+
+      const list = document.createElement('ul');
+
+      files.forEach(file => {
+        const item = document.createElement('li');
+        item.textContent = file.name + ' (' +
+          (file.size / 1048576).toFixed(2) + ' MB)';
+        list.appendChild(item);
+      });
+
+      imageList.appendChild(list);
+    });
+
+    function readImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve({
+          name: file.name,
+          mimeType: file.type,
+          data: reader.result
+        });
+
+        reader.onerror = () => reject(
+          new Error('Không đọc được hình ảnh: ' + file.name)
+        );
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Submit.
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      clearError();
+
+      const id = employeeIdInput.value.trim();
+
+      if (!id) {
+        showError('Vui lòng nhập mã nhân viên.');
+        employeeIdInput.focus();
+        return;
+      }
+
+      if (
+        !employeeValid ||
+        currentEmployeeId.toLowerCase() !== id.toLowerCase()
+      ) {
+        showError('Vui lòng chọn nhân viên từ danh sách để tự động điền thông tin.');
+        employeeIdInput.focus();
+        renderEmployeeDropdown(id);
+        return;
+      }
+
+      if (!form.reportValidity()) return;
+
+      const files = Array.from(imagesInput.files || []);
+
+      if (files.length > 5) {
+        showError('Bạn chỉ được tải tối đa 5 hình ảnh.');
+        return;
+      }
+
+      for (const file of files) {
+        if (file.size > 4 * 1024 * 1024) {
+          showError('Hình ảnh ' + file.name + ' vượt quá 4 MB.');
+          return;
+        }
+      }
+
+      isSubmitting = true;
+      setBusy(true);
+
+      try {
+        const images = await Promise.all(files.map(readImage));
+
+        const payload = {
+          employeeId: id,
+          category: categorySelect.value,
+          title: $('title').value.trim(),
+          problem: $('problem').value.trim(),
+          solution: $('solution').value.trim(),
+          benefit: $('benefit').value.trim(),
+          priority: prioritySelect.value,
+          images: images
+        };
+
+        const result = await submitEmployeePayload(payload);
+        setBusy(false);
+        isSubmitting = false;
+
+        if (!result || !result.success) {
+          showError('Không nhận được xác nhận lưu dữ liệu.');
+          return;
+        }
+
+        $('successProposalId').textContent = result.proposalId || '';
+        $('successTime').textContent = result.submittedAt || '';
+        $('successEmployee').textContent =
+          (result.employeeName || employeeNameInput.value) +
+          ' (' + (result.employeeId || id) + ')';
+
+        formView.hidden = true;
+        successScreen.hidden = false;
+        footer.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (error) {
+        setBusy(false);
+        isSubmitting = false;
+        showError('Không xử lý được dữ liệu: ' + errorMessage(error));
+      }
+    });
+
+    function setBusy(busy) {
+      submitButton.disabled = busy;
+      submitButton.textContent = busy ? 'ĐANG GỬI...' : 'Gửi đề xuất';
+      loadingBox.style.display = busy ? 'block' : 'none';
+    }
+
+    function showError(text) {
+      messageBox.textContent = text;
+      messageBox.className = 'message error';
+      messageBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearError() {
+      messageBox.textContent = '';
+      messageBox.className = 'message';
+    }
+
+    function errorMessage(error) {
+      return error && error.message
+        ? error.message
+        : String(error || 'Lỗi không xác định.');
+    }
+
+    function resetFormView() {
+      form.reset();
+      clearTimeout(lookupTimer);
+      lookupSequence++;
+
+      clearEmployeeInfo();
+      setEmployeeStatus('', '');
+      hideEmployeeDropdown();
+      clearError();
+
+      imageList.textContent = 'Chưa chọn hình ảnh.';
+      categorySelect.selectedIndex = 0;
+      prioritySelect.selectedIndex = 0;
+
+      formView.hidden = false;
+      successScreen.hidden = true;
+      footer.hidden = false;
+      isSubmitting = false;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    form.addEventListener('reset', () => {
+      setTimeout(() => {
+        clearEmployeeInfo();
+        setEmployeeStatus('', '');
+        clearError();
+        imageList.textContent = 'Chưa chọn hình ảnh.';
+      }, 0);
+    });
+
+    $('newProposalButton').addEventListener('click', () => {
+      resetFormView();
+      employeeIdInput.focus();
+    });
+
+    $('homeButton').addEventListener('click', resetFormView);
   </script>
-
 </body>
 </html>
