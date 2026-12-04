@@ -413,6 +413,20 @@
       .header, .form-card { width: 100%; }
     }
 
+    /*
+      Android QR / in-app browser có thể giả lập viewport desktop rộng hơn 1000px.
+      Dùng đặc tính màn hình cảm ứng để nhận diện điện thoại, không phụ thuộc viewport.
+    */
+    @media (pointer: coarse), (hover: none) {
+      body { padding: 8px !important; }
+      .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+      .header, .form-card { width: 100% !important; }
+    }
+
 .employee-picker {
   position: relative;
   width: 100%;
